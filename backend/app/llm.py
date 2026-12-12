@@ -217,7 +217,7 @@ async def _call_anthropic(client: httpx.AsyncClient, text: str, project_type: st
             "model": model,
             "max_tokens": 2000,
             "temperature": 0.1,
-            "system": SYSTEM_PROMPT,
+            "system": system_prompt,
             "messages": [{"role": "user", "content": payload if payload is not None else _user_payload(text, project_type)}],
         },
     )
@@ -236,7 +236,7 @@ async def _call_openai(client: httpx.AsyncClient, text: str, project_type: str |
             "temperature": 0.1,
             "response_format": {"type": "json_object"},
             "messages": [
-                {"role": "system", "content": SYSTEM_PROMPT},
+                {"role": "system", "content": system_prompt},
                 {"role": "user", "content": payload if payload is not None else _user_payload(text, project_type)},
             ],
         },
@@ -252,7 +252,7 @@ async def _call_gemini(client: httpx.AsyncClient, text: str, project_type: str |
         f"{base}/models/{model}:generateContent",
         headers={"x-goog-api-key": _key("gemini"), "content-type": "application/json"},
         json={
-            "systemInstruction": {"parts": [{"text": SYSTEM_PROMPT}]},
+            "systemInstruction": {"parts": [{"text": system_prompt}]},
             "contents": [{"role": "user", "parts": [{"text": payload if payload is not None else _user_payload(text, project_type)}]}],
             "generationConfig": {
                 "temperature": 0.1,
